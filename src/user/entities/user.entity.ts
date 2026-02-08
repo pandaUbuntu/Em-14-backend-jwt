@@ -1,9 +1,8 @@
-import { Column, Entity, Index, PrimaryGeneratedColumn } from "typeorm";
+import { Exclude } from "class-transformer";
+import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
-@Entity()
-@Index(["email"], { unique: true })
+@Entity("users")
 export class User {
-
     @PrimaryGeneratedColumn()
     id: number;
 
@@ -11,6 +10,7 @@ export class User {
     username: string;
 
     @Column()
+    @Exclude()
     password: string;
 
     @Column({ unique: true })

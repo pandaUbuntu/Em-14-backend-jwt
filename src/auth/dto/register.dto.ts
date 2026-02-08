@@ -8,7 +8,7 @@ export class RegisterDto {
     @Length(3, 50)
     username: string;
 
-    @ApiProperty({ example: 'secret_password', description: 'The password of the user' })
+    @ApiProperty({ example: 'sdf31ASD', description: 'The password of the user' })
     @IsString()
     @IsNotEmpty()
     @Length(6, 18)

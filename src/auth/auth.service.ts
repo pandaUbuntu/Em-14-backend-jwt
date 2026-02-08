@@ -29,8 +29,9 @@ export class AuthService {
       });
 
       const savedUser = await this.userRepository.save(newUser);
+      const tokens = await this.generateTokens(savedUser);
 
-      return { savedUser, tokens: await this.generateTokens(savedUser) };
+      return { ...savedUser, ...tokens };
   }
 
   async login(loginDto: LoginDto) {
@@ -39,21 +40,23 @@ export class AuthService {
           throw new Error('User with this email does not exist');
       }
 
-      const isPasswordValid = await bcrypt.compare(loginDto.password, user.password);
+      const isPasswordValid:boolean = await bcrypt.compare(loginDto.password, user.password);
       if (!isPasswordValid) {
           throw new Error('Invalid password');
       }
+
+      const tokens = await this.generateTokens(user);
       
-      return { user, tokens: await this.generateTokens(user) };
+      return { ...user, ...tokens };
   }
 
   private async generateTokens(user: User) {
     const payload = { sub: user.id, email: user.email };
-    const accessToken = this.jwtService.sign(payload, {
+    const accessToken = await this.jwtService.signAsync(payload, {
       secret: process.env.JWT_ACCESS_SECRET,
       expiresIn: process.env.JWT_ACCESS_EXPIRES_IN as any,
     });
-    const refreshToken = this.jwtService.sign(payload, {
+    const refreshToken = await this.jwtService.signAsync(payload, {
       secret: process.env.JWT_REFRESH_SECRET,
       expiresIn: process.env.JWT_REFRESH_EXPIRES_IN as any,
     });

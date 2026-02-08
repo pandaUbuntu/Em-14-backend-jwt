@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsNotEmpty, IsString, Length, Matches } from 'class-validator';
 
 export class LoginDto {
-        @ApiProperty({ example: 'secret_password', description: 'The password of the user' })
+        @ApiProperty({ example: 'sdf31ASD', description: 'The password of the user' })
         @IsString()
         @IsNotEmpty()
         @Length(6, 18)
